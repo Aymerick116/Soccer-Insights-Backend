@@ -5,3 +5,15 @@ pydantic-settings>=2.1.0
 httpx>=0.25.0
 python-dotenv>=1.0.0
 
+# Database
+sqlalchemy[asyncio]>=2.0.0
+asyncpg>=0.29.0
+alembic>=1.13.0
+psycopg2-binary>=2.9.0
+
+# Scheduling
+apscheduler>=3.10.0
+
+# Timezone support
+pytz>=2024.1
+

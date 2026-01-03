@@ -105,6 +105,54 @@ Response includes:
 - Summary statistics
 - Recent matches list
 
+### 6. Get Upcoming Matches
+```bash
+curl "http://localhost:8000/api/upcoming?range=weekend&last=5"
+```
+
+Parameters:
+- `range` (optional, default="today"): Date range filter
+  - `today`: Today's matches
+  - `tomorrow`: Tomorrow's matches
+  - `weekend`: Next Saturday through Sunday (or current weekend if today is Sat/Sun)
+  - `next7`: Next 7 days including today
+- `last` (optional, default=5): Number of recent matches to analyze per team (1-10)
+
+Response:
+```json
+{
+  "dateFrom": "2024-01-20",
+  "dateTo": "2024-01-21",
+  "range": "weekend",
+  "fixtures": [
+    {
+      "matchId": 123456,
+      "utcDate": "2024-01-20T15:00:00Z",
+      "status": "SCHEDULED",
+      "competition": { "id": "PL", "name": "Premier League", "areaName": "England" },
+      "homeTeam": { "id": 57, "name": "Arsenal FC" },
+      "awayTeam": { "id": 65, "name": "Manchester City FC" },
+      "score": { "home": null, "away": null }
+    }
+  ],
+  "spotlight": [
+    {
+      "fixture": { ... },
+      "homeSummary": { "wins": 3, "draws": 1, "losses": 1, ... },
+      "awaySummary": { ... },
+      "scores": { "bttsScore": 0.7, "over25Score": 0.8, "formMismatchScore": 0.2 },
+      "tags": ["High Goals", "High BTTS"]
+    }
+  ]
+}
+```
+
+Notes:
+- Only returns Premier League matches with status `SCHEDULED` or `TIMED`
+- Fixtures are sorted by kickoff time (ascending)
+- Spotlight insights are computed for only the first 6 matches (rate-limit safe)
+- Date calculations use America/New_York timezone
+
 ## API Documentation
 
 - Swagger UI: http://localhost:8000/docs
